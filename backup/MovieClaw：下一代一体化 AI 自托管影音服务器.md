@@ -84,4 +84,7 @@ docker compose up -d
 MovieClaw 代表了自托管影音工具一个新的方向：不再把播放、订阅、字幕、元数据拆成一堆独立服务，而是收敛到统一平台，并用 AI Agent 降低日常管理成本。如果你正在寻找一套更省心的私人媒体库方案，它值得一试。
 
 
-##{"ogImage":"[https://图片链接.jpg](http://mms1.baidu.com/it/u=3257399277,1529017039&fm=253&app=138&f=JPEG?w=279&h=279)"}
+##{"ogImage":"http://mms1.baidu.com/it/u=3257399277,1529017039&fm=253&app=138&f=JPEG?w=279&h=279"}
+
+```bash
+docker compose up -d
