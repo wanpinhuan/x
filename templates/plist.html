@@ -1,49 +1,98 @@
-{% extends "base.html" %}
-{% block main %}
+{% extends 'base.html' %}
+{% block head %}
+<meta name="description" content="{{ blogBase['subTitle'] }}">
+<meta property="og:title" content="{{ blogBase['title'] }}">
+<meta property="og:description" content="{{ blogBase['subTitle'] }}">
+<meta property="og:type" content="blog">
+<meta property="og:url" content="{{ blogBase['homeUrl'] }}">
+<meta property="og:image" content="{{ blogBase['ogImage'] }}">
+<title>{{ blogBase['title'] }}</title>
+{% endblock %}
+
+{% block style %}
 <style>
-.container{display:flex;gap:24px;max-width:1200px;margin:0 auto;padding:20px;}
-.main-col{flex:3;}
-.side-col{flex:1;min-width:260px;}
-.post-card{display:flex;gap:16px;background:#fff;border:1px solid #eee;border-radius:10px;padding:14px;margin-bottom:16px;}
-.post-cover{width:220px;height:140px;object-fit:cover;border-radius:6px;flex-shrink:0;}
-.post-info{flex:1;}
-.post-title{font-size:18px;font-weight:bold;color:#220;text-decoration:none;}
-.post-desc{color:#555;font-size:14px;margin:8px 0;line-height:1.6;}
-.post-date{color:#888;font-size:13px;}
-.side-box{background:#fff;border:1px solid #eee;border-radius:10px;padding:16px;margin-bottom:16px;}
-.side-title{font-weight:bold;margin-bottom:10px;border-bottom:1px solid #eee;padding-bottom:6px;}
+body{max-width:1200px;}
+.blog-header{display:flex;align-items:center;gap:12px;min-width:0;}
+.blog-avatar{width:56px;height:56px;object-fit:cover;border-radius:50%;}
+.blog-name{font-size:28px;font-weight:bold;color:inherit;text-decoration:none;}
+.blog-layout{display:grid;grid-template-columns:minmax(0,3fr) minmax(240px,1fr);gap:24px;margin-top:20px;}
+.post-card,.side-box{background:var(--color-canvas-default);border:1px solid var(--color-border-muted);border-radius:10px;padding:14px;margin-bottom:16px;}
+.post-card{display:flex;gap:16px;}
+.post-cover{width:220px;height:140px;object-fit:cover;border-radius:6px;flex-shrink:0;background:var(--color-canvas-subtle);}
+.post-info{min-width:0;flex:1;}
+.post-title{font-size:18px;font-weight:bold;color:var(--color-fg-default);text-decoration:none;}
+.post-title:hover{text-decoration:underline;}
+.post-desc{color:var(--color-fg-muted);font-size:14px;margin:8px 0;line-height:1.6;}
+.post-date{color:var(--color-fg-muted);font-size:13px;}
+.side-title{font-weight:bold;margin-bottom:10px;border-bottom:1px solid var(--color-border-muted);padding-bottom:6px;}
 .side-item{padding:6px 0;font-size:14px;}
-@media(max-width:768px){.container{flex-direction:column;}.post-card{flex-direction:column;}.post-cover{width:100%;height:auto;}}
+.side-item a{color:var(--color-fg-default);}
+.post-label{display:inline-block;margin:8px 4px 0 0;padding:2px 6px;border-radius:10px;color:#fff;font-size:12px;text-decoration:none;}
+.pagination{display:flex;justify-content:space-between;margin:16px 0;}
+@media(max-width:768px){body{padding:12px;}.blog-layout{grid-template-columns:1fr;}.post-card{flex-direction:column;}.post-cover{width:100%;height:auto;max-height:240px;}.blog-name{font-size:22px;}}
 </style>
-<div class="container">
-  <div class="main-col">
-    {% for article in articles %}
-    <div class="post-card">
-      <img class="post-cover" src="{{ article.ogImage | default(ogImage, true) }}" alt="cover">
-      <div class="post-info">
-        <a class="post-title" href="{{ article.url }}">{{ article.title }}</a>
-        <div class="post-desc">{{ article.desc | default("", true) }}</div>
-        <div class="post-date">{{ article.date }}</div>
-      </div>
-    </div>
-    {% endfor %}
-    <div class="pagination">
-      {{ pagination | safe }}
-    </div>
-  </div>
-  <div class="side-col">
-    <div class="side-box">
-      <div class="side-title">近期文章</div>
-      {% for a in articles[:8] %}
-      <div class="side-item"><a href="{{ a.url }}">{{ a.title }}</a></div>
-      {% endfor %}
-    </div>
-    <div class="side-box">
-      <div class="side-title">分类目录</div>
-      {% for tag in tags %}
-      <div class="side-item"><a href="{{ tag.url }}">{{ tag.name }}</a></div>
-      {% endfor %}
-    </div>
-  </div>
+{{ blogBase['indexStyle'] }}
+{% endblock %}
+
+{% block header %}
+<div class="blog-header">
+  <img class="blog-avatar" src="{{ blogBase['avatarUrl'] }}" alt="avatar">
+  <a class="blog-name" href="{{ blogBase['homeUrl'] }}">{{ blogBase['displayTitle'] }}</a>
 </div>
+<div style="display:flex;align-items:center;margin-left:auto;gap:8px;">
+  <a class="btn btn-invisible" href="{{ blogBase['homeUrl'] }}/tag.html" title="分类">分类</a>
+  <a class="btn btn-invisible" href="{{ blogBase['homeUrl'] }}/rss.xml" title="RSS">RSS</a>
+  {% if blogBase['themeMode']=='manual' %}<a class="btn btn-invisible" onclick="modeSwitch()" title="{{ i18n['switchTheme'] }}">主题</a>{% endif %}
+</div>
+{% endblock %}
+
+{% block content %}
+<p>{{ blogBase['subTitle'] }}</p>
+<div class="blog-layout">
+  <main>
+    {% for num, article in postListJson.items() %}
+    <article class="post-card">
+      <img class="post-cover" src="{{ article['ogImage']|default(blogBase['ogImage'], true) }}" alt="文章封面" loading="lazy">
+      <div class="post-info">
+        <a class="post-title" href="{{ article['postUrl'] }}">{{ article['postTitle'] }}</a>
+        <div class="post-desc">{{ article['description']|default('', true)|striptags|truncate(220) }}</div>
+        <div class="post-date">{{ article['createdDate'] }}</div>
+        {% for label in article['labels'] %}
+        <a class="post-label" style="background-color:{{ blogBase['labelColorDict'][label] }}" href="{{ blogBase['homeUrl'] }}/tag.html#{{ label }}">{{ label }}</a>
+        {% endfor %}
+      </div>
+    </article>
+    {% else %}
+    <p>还没有文章，去仓库 Issues 创建一篇并添加分类标签吧。</p>
+    {% endfor %}
+    {% if blogBase['prevUrl']!='disabled' or blogBase['nextUrl']!='disabled' %}
+    <nav class="pagination">
+      {% if blogBase['prevUrl']=='disabled' %}<span></span>{% else %}<a href="{{ blogBase['homeUrl'] }}{{ blogBase['prevUrl'] }}">上一页</a>{% endif %}
+      {% if blogBase['nextUrl']=='disabled' %}<span></span>{% else %}<a href="{{ blogBase['homeUrl'] }}{{ blogBase['nextUrl'] }}">下一页</a>{% endif %}
+    </nav>
+    {% endif %}
+  </main>
+  <aside>
+    <section class="side-box">
+      <div class="side-title">近期文章</div>
+      {% for num, article in postListJson.items() %}
+      <div class="side-item"><a href="{{ article['postUrl'] }}">{{ article['postTitle'] }}</a></div>
+      {% else %}<div class="side-item">暂无文章</div>{% endfor %}
+    </section>
+    <section class="side-box">
+      <div class="side-title">分类目录</div>
+      {% for label, color in blogBase['labelColorDict'].items() %}
+      {% if label not in ['accessibility','bug','documentation','duplicate','enhancement','good first issue','help wanted','invalid','question','wontfix'] %}
+      <div class="side-item"><a href="{{ blogBase['homeUrl'] }}/tag.html#{{ label }}">{{ label }}</a></div>
+      {% endif %}
+      {% endfor %}
+    </section>
+  </aside>
+</div>
+{% endblock %}
+
+{% block script %}
+<script>
+{{ blogBase['indexScript'] }}
+</script>
 {% endblock %}
