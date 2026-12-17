@@ -155,20 +155,11 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 </ul>
 <h2>快速部署示意</h2>
 <p>准备好媒体目录和下载目录，编写 <code class="notranslate">docker-compose.yml</code>，然后执行：</p>
-<div class="highlight highlight-source-shell"><pre class="notranslate">docker compose up -d
-
-
-启动完成后访问 <span class="pl-s"><span class="pl-pds">`</span>http://主机IP:3000<span class="pl-pds">`</span></span>，创建管理员账号，依次添加媒体库、配置下载客户端和索引站点。如果需要 AI 功能，在设置页面填入大模型服务地址和密钥即可。
-
-<span class="pl-c"><span class="pl-c">#</span># 总结</span>
-
-MovieClaw 代表了自托管影音工具一个新的方向：不再把播放、订阅、字幕、元数据拆成一堆独立服务，而是收敛到统一平台，并用 AI Agent 降低日常管理成本。如果你正在寻找一套更省心的私人媒体库方案，它值得一试。
-
-
-<span class="pl-c"><span class="pl-c">#</span>#{"ogImage":"http://mms1.baidu.com/it/u=3257399277,1529017039&amp;fm=253&amp;app=138&amp;f=JPEG?w=279&amp;h=279"}</span>
-
-<span class="pl-s"><span class="pl-pds">`</span><span class="pl-pds">`</span><span class="pl-pds">`</span>bash</span>
-<span class="pl-s">docker compose up -d</span></pre></div></div>
+<div class="highlight highlight-source-shell"><pre class="notranslate">docker compose up -d</pre></div>
+<p>启动完成后访问 <code class="notranslate">http://主机IP:3000</code>，创建管理员账号，依次添加媒体库、配置下载客户端和索引站点。如果需要 AI 功能，在设置页面填入大模型服务地址和密钥即可。</p>
+<h2>总结</h2>
+<p>MovieClaw 代表了自托管影音工具一个新的方向：不再把播放、订阅、字幕、元数据拆成一堆独立服务，而是收敛到统一平台，并用 AI Agent 降低日常管理成本。如果你正在寻找一套更省心的私人媒体库方案，它值得一试。</p>
+<p>##{"ogImage":"<a href="http://mms1.baidu.com/it/u=3257399277,1529017039&amp;fm=253&amp;app=138&amp;f=JPEG?w=279&amp;h=279%22%7D" rel="nofollow">http://mms1.baidu.com/it/u=3257399277,1529017039&amp;fm=253&amp;app=138&amp;f=JPEG?w=279&amp;h=279"}</a></p></div>
 <div style="font-size:small;margin-top:8px;float:right;"></div>
 
 <button class="btn btn-block" type="button" onclick="openComments()" id="cmButton">评论</button>
